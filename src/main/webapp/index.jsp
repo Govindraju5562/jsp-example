@@ -2,40 +2,66 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>DevOps Tomcat Application</title>
+    <title>Student Registration Portal</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: #eef2f7;
-            text-align: center;
-            padding: 80px 20px;
+            background: #eaf0f6;
+            margin: 0;
+            padding: 40px 15px;
         }
 
         .container {
             background: white;
-            max-width: 600px;
+            max-width: 450px;
             margin: auto;
-            padding: 40px;
+            padding: 30px;
             border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
         }
 
         h1 {
-            color: #15803d;
+            text-align: center;
+            color: #1d4ed8;
         }
 
-        p {
-            font-size: 18px;
-            color: #444;
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
         }
 
         button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
             background: #2563eb;
             color: white;
-            padding: 12px 25px;
             border: none;
             border-radius: 6px;
             cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        #message {
+            text-align: center;
+            color: green;
+            margin-top: 20px;
+            font-weight: bold;
         }
     </style>
 </head>
@@ -43,21 +69,57 @@
 <body>
 
 <div class="container">
-    <h1>Congratulations!</h1>
 
-    <h2>Tomcat Deployment Successful</h2>
+    <h1>Student Registration</h1>
 
-    <p>Welcome to my DevOps practice application.</p>
+    <form id="registrationForm">
 
-    <p>Build Tool: Maven</p>
-    <p>CI/CD Tool: Jenkins</p>
-    <p>Application Server: Apache Tomcat</p>
+        <label>Student Name</label>
+        <input type="text" id="name"
+               placeholder="Enter your name" required>
 
-    <button onclick="alert('Your application is working successfully!')">
-        Test Application
-    </button>
+        <label>Email Address</label>
+        <input type="email" id="email"
+               placeholder="Enter your email" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone"
+               placeholder="Enter phone number"
+               pattern="[0-9]{10}" required>
+
+        <label>Select Course</label>
+        <select id="course" required>
+            <option value="">Choose a course</option>
+            <option>AWS DevOps</option>
+            <option>Java Development</option>
+            <option>Python Development</option>
+            <option>Cloud Computing</option>
+        </select>
+
+        <button type="submit">Register Now</button>
+
+    </form>
+
+    <div id="message"></div>
+
 </div>
+
+<script>
+    document.getElementById("registrationForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let course = document.getElementById("course").value;
+
+            document.getElementById("message").innerHTML =
+                "Registration Successful! Welcome, " +
+                name + ". Your course is " + course + ".";
+
+            this.reset();
+        });
+</script>
 
 </body>
 </html>
-
