@@ -1,230 +1,492 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Employee Management System</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Service Desk Portal</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            margin: 0;
-            padding: 30px;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        .container {
-            max-width: 900px;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
 
-        h1 {
-            text-align: center;
-            color: #1d4ed8;
-        }
+header {
+    background: #172554;
+    color: white;
+    padding: 22px 35px;
+}
 
-        .form {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
+header h1 {
+    margin: 0;
+    font-size: 25px;
+}
 
-        input, select {
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            width: 100%;
-            box-sizing: border-box;
-        }
+header p {
+    margin-bottom: 0;
+    color: #cbd5e1;
+}
 
-        button {
-            padding: 12px;
-            border: none;
-            border-radius: 6px;
-            background: #2563eb;
-            color: white;
-            cursor: pointer;
-        }
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
 
-        button:hover {
-            background: #1e40af;
-        }
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
 
-        .add-btn {
-            grid-column: span 2;
-        }
+.stat {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000010;
+}
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 25px;
-        }
+.stat h3 {
+    font-size: 14px;
+    color: #64748b;
+}
 
-        th, td {
-            padding: 12px;
-            border: 1px solid #ddd;
-            text-align: left;
-        }
+.stat p {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 10px 0 0;
+}
 
-        th {
-            background: #2563eb;
-            color: white;
-        }
+.panel {
+    background: white;
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000010;
+}
 
-        .delete-btn {
-            background: #dc2626;
-        }
+h2 {
+    margin-top: 0;
+}
 
-        #message {
-            color: green;
-            margin-top: 15px;
-        }
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
 
-        @media(max-width: 600px) {
-            .form {
-                grid-template-columns: 1fr;
-            }
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin-top: 7px;
+    font-size: 14px;
+}
 
-            .add-btn {
-                grid-column: span 1;
-            }
+textarea {
+    resize: vertical;
+    min-height: 75px;
+}
 
-            body {
-                padding: 10px;
-            }
-        }
-    </style>
+label {
+    font-weight: bold;
+    font-size: 13px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.submit-btn {
+    margin-top: 18px;
+}
+
+.controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.controls input, .controls select {
+    max-width: 260px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background: #f8fafc;
+    color: #475569;
+}
+
+.status {
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.Open {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.In-Progress {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.Resolved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.delete-btn {
+    background: #dc2626;
+    padding: 7px 10px;
+}
+
+.status-select {
+    min-width: 120px;
+    padding: 7px;
+    margin: 0;
+}
+
+#message {
+    margin-top: 12px;
+    color: #15803d;
+    font-weight: bold;
+}
+
+@media(max-width: 700px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .controls input, .controls select {
+        max-width: none;
+    }
+}
+</style>
 </head>
 
 <body>
 
+<header>
+    <h1>IT Service Desk</h1>
+    <p>IT Support & Ticket Management Portal</p>
+</header>
+
 <div class="container">
 
-    <h1>Employee Management System</h1>
+    <div class="stats">
+        <div class="stat">
+            <h3>Total Tickets</h3>
+            <p id="total">0</p>
+        </div>
 
-    <h3>Add New Employee</h3>
+        <div class="stat">
+            <h3>Open Tickets</h3>
+            <p id="open">0</p>
+        </div>
 
-    <form id="employeeForm" class="form">
+        <div class="stat">
+            <h3>In Progress</h3>
+            <p id="progress">0</p>
+        </div>
 
-        <input type="text" id="empName"
-               placeholder="Employee Name" required>
+        <div class="stat">
+            <h3>Resolved</h3>
+            <p id="resolved">0</p>
+        </div>
+    </div>
 
-        <input type="email" id="empEmail"
-               placeholder="Email Address" required>
+    <div class="panel">
+        <h2>Create Support Ticket</h2>
 
-        <input type="text" id="empId"
-               placeholder="Employee ID" required>
+        <form id="ticketForm">
 
-        <select id="department" required>
-            <option value="">Select Department</option>
-            <option>IT</option>
-            <option>HR</option>
-            <option>Finance</option>
-            <option>Development</option>
-            <option>Networking</option>
-        </select>
+            <div class="form-grid">
 
-        <input type="number" id="salary"
-               placeholder="Monthly Salary" min="1" required>
+                <div>
+                    <label>Employee Name</label>
+                    <input id="employee" required
+                    placeholder="Enter employee name">
+                </div>
 
-        <button type="submit" class="add-btn">
-            Add Employee
-        </button>
+                <div>
+                    <label>Email Address</label>
+                    <input id="email" type="email"
+                    required placeholder="Enter email">
+                </div>
 
-    </form>
+                <div>
+                    <label>Issue Category</label>
+                    <select id="category" required>
+                        <option value="">Select category</option>
+                        <option>Laptop Hardware</option>
+                        <option>Software Issue</option>
+                        <option>Network Issue</option>
+                        <option>Email Issue</option>
+                        <option>Printer Issue</option>
+                        <option>Other</option>
+                    </select>
+                </div>
 
-    <p id="message"></p>
+                <div>
+                    <label>Priority</label>
+                    <select id="priority" required>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </div>
 
-    <h3>Employee Records</h3>
+                <div>
+                    <label>Assigned Engineer</label>
+                    <input id="engineer" required
+                    placeholder="Engineer name">
+                </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Department</th>
-                <th>Salary</th>
-                <th>Action</th>
-            </tr>
-        </thead>
+                <div>
+                    <label>Issue Description</label>
+                    <input id="description" required
+                    placeholder="Describe the issue">
+                </div>
 
-        <tbody id="employeeTable"></tbody>
-    </table>
+            </div>
+
+            <button class="submit-btn" type="submit">
+                Create Ticket
+            </button>
+
+            <p id="message" role="status"></p>
+
+        </form>
+    </div>
+
+    <div class="panel">
+
+        <h2>Support Tickets</h2>
+
+        <div class="controls">
+            <input type="search" id="search"
+            placeholder="Search employee or ticket ID">
+
+            <select id="filter">
+                <option value="All">All Tickets</option>
+                <option value="Open">Open</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Employee</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Engineer</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="ticketTable"></tbody>
+            </table>
+        </div>
+
+    </div>
 
 </div>
 
 <script>
 
-    let employees = [];
+let tickets = JSON.parse(
+    localStorage.getItem("itTickets") || "[]"
+);
 
-    document.getElementById("employeeForm")
-        .addEventListener("submit", function(event) {
+function saveTickets() {
+    localStorage.setItem(
+        "itTickets",
+        JSON.stringify(tickets)
+    );
+}
 
-        event.preventDefault();
+function updateDashboard() {
 
-        const id = document.getElementById("empId").value;
-        const name = document.getElementById("empName").value;
-        const email = document.getElementById("empEmail").value;
-        const department = document.getElementById("department").value;
-        const salary = document.getElementById("salary").value;
+    document.getElementById("total").textContent =
+        tickets.length;
 
-        if (employees.some(emp => emp.id === id)) {
-            document.getElementById("message").textContent =
-                "Employee ID already exists!";
-            return;
-        }
+    document.getElementById("open").textContent =
+        tickets.filter(t => t.status === "Open").length;
 
-        employees.push({
-            id, name, email, department, salary
+    document.getElementById("progress").textContent =
+        tickets.filter(t => t.status === "In Progress").length;
+
+    document.getElementById("resolved").textContent =
+        tickets.filter(t => t.status === "Resolved").length;
+}
+
+function renderTickets() {
+
+    const table = document.getElementById("ticketTable");
+    table.replaceChildren();
+
+    const search = document.getElementById("search")
+        .value.toLowerCase();
+
+    const filter = document.getElementById("filter").value;
+
+    tickets.forEach((ticket, index) => {
+
+        const matchesSearch =
+            ticket.employee.toLowerCase().includes(search) ||
+            ticket.id.toLowerCase().includes(search);
+
+        const matchesFilter =
+            filter === "All" || ticket.status === filter;
+
+        if (!matchesSearch || !matchesFilter) return;
+
+        const row = document.createElement("tr");
+
+        [
+            ticket.id,
+            ticket.employee,
+            ticket.category,
+            ticket.priority,
+            ticket.engineer
+        ].forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
         });
 
-        displayEmployees();
+        const statusCell = document.createElement("td");
+        const statusSelect = document.createElement("select");
 
-        document.getElementById("message").textContent =
-            "Employee added successfully!";
+        statusSelect.className = "status-select";
 
-        this.reset();
+        ["Open", "In Progress", "Resolved"].forEach(status => {
+            const option = document.createElement("option");
+            option.value = status;
+            option.textContent = status;
+            option.selected = ticket.status === status;
+            statusSelect.appendChild(option);
+        });
+
+        statusSelect.addEventListener("change", () => {
+            tickets[index].status = statusSelect.value;
+            saveTickets();
+            renderTickets();
+        });
+
+        statusCell.appendChild(statusSelect);
+        row.appendChild(statusCell);
+
+        const actionCell = document.createElement("td");
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete-btn";
+
+        deleteButton.addEventListener("click", () => {
+            if (confirm("Delete this ticket?")) {
+                tickets.splice(index, 1);
+                saveTickets();
+                renderTickets();
+            }
+        });
+
+        actionCell.appendChild(deleteButton);
+        row.appendChild(actionCell);
+
+        table.appendChild(row);
     });
 
-    function displayEmployees() {
+    updateDashboard();
+}
 
-        const table = document.getElementById("employeeTable");
+document.getElementById("ticketForm")
+.addEventListener("submit", function(event) {
 
-        table.innerHTML = "";
+    event.preventDefault();
 
-        employees.forEach((emp, index) => {
+    const ticket = {
+        id: "TKT-" + Date.now(),
+        employee: document.getElementById("employee").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        category: document.getElementById("category").value,
+        priority: document.getElementById("priority").value,
+        engineer: document.getElementById("engineer").value.trim(),
+        description: document.getElementById("description").value.trim(),
+        status: "Open"
+    };
 
-            const row = document.createElement("tr");
+    tickets.unshift(ticket);
 
-            [emp.id, emp.name, emp.email,
-             emp.department, emp.salary].forEach(value => {
+    saveTickets();
 
-                const cell = document.createElement("td");
-                cell.textContent = value;
-                row.appendChild(cell);
-            });
+    document.getElementById("message").textContent =
+        "Ticket created successfully!";
 
-            const actionCell = document.createElement("td");
-            const deleteButton = document.createElement("button");
+    this.reset();
 
-            deleteButton.textContent = "Delete";
-            deleteButton.className = "delete-btn";
+    renderTickets();
+});
 
-            deleteButton.onclick = function() {
-                employees.splice(index, 1);
-                displayEmployees();
-            };
+document.getElementById("search")
+.addEventListener("input", renderTickets);
 
-            actionCell.appendChild(deleteButton);
-            row.appendChild(actionCell);
+document.getElementById("filter")
+.addEventListener("change", renderTickets);
 
-            table.appendChild(row);
-        });
-    }
+renderTickets();
 
 </script>
 
