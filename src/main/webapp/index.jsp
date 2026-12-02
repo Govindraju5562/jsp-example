@@ -2,23 +2,23 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Student Registration Portal</title>
+    <title>Employee Management System</title>
 
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: #eaf0f6;
+            background: #f1f5f9;
             margin: 0;
-            padding: 40px 15px;
+            padding: 30px;
         }
 
         .container {
-            background: white;
-            max-width: 450px;
+            max-width: 900px;
             margin: auto;
-            padding: 30px;
+            background: white;
+            padding: 25px;
             border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
 
         h1 {
@@ -26,42 +26,75 @@
             color: #1d4ed8;
         }
 
-        label {
-            display: block;
-            margin-top: 15px;
-            font-weight: bold;
+        .form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
         }
 
         input, select {
-            width: 100%;
             padding: 12px;
-            margin-top: 7px;
-            box-sizing: border-box;
             border: 1px solid #ccc;
             border-radius: 6px;
+            width: 100%;
+            box-sizing: border-box;
         }
 
         button {
-            width: 100%;
-            padding: 13px;
-            margin-top: 25px;
-            background: #2563eb;
-            color: white;
+            padding: 12px;
             border: none;
             border-radius: 6px;
+            background: #2563eb;
+            color: white;
             cursor: pointer;
-            font-size: 16px;
         }
 
         button:hover {
             background: #1e40af;
         }
 
+        .add-btn {
+            grid-column: span 2;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+        }
+
         #message {
-            text-align: center;
             color: green;
-            margin-top: 20px;
-            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        @media(max-width: 600px) {
+            .form {
+                grid-template-columns: 1fr;
+            }
+
+            .add-btn {
+                grid-column: span 1;
+            }
+
+            body {
+                padding: 10px;
+            }
         }
     </style>
 </head>
@@ -70,55 +103,129 @@
 
 <div class="container">
 
-    <h1>Student Registration</h1>
+    <h1>Employee Management System</h1>
 
-    <form id="registrationForm">
+    <h3>Add New Employee</h3>
 
-        <label>Student Name</label>
-        <input type="text" id="name"
-               placeholder="Enter your name" required>
+    <form id="employeeForm" class="form">
 
-        <label>Email Address</label>
-        <input type="email" id="email"
-               placeholder="Enter your email" required>
+        <input type="text" id="empName"
+               placeholder="Employee Name" required>
 
-        <label>Phone Number</label>
-        <input type="tel" id="phone"
-               placeholder="Enter phone number"
-               pattern="[0-9]{10}" required>
+        <input type="email" id="empEmail"
+               placeholder="Email Address" required>
 
-        <label>Select Course</label>
-        <select id="course" required>
-            <option value="">Choose a course</option>
-            <option>AWS DevOps</option>
-            <option>Java Development</option>
-            <option>Python Development</option>
-            <option>Cloud Computing</option>
+        <input type="text" id="empId"
+               placeholder="Employee ID" required>
+
+        <select id="department" required>
+            <option value="">Select Department</option>
+            <option>IT</option>
+            <option>HR</option>
+            <option>Finance</option>
+            <option>Development</option>
+            <option>Networking</option>
         </select>
 
-        <button type="submit">Register Now</button>
+        <input type="number" id="salary"
+               placeholder="Monthly Salary" min="1" required>
+
+        <button type="submit" class="add-btn">
+            Add Employee
+        </button>
 
     </form>
 
-    <div id="message"></div>
+    <p id="message"></p>
+
+    <h3>Employee Records</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Salary</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="employeeTable"></tbody>
+    </table>
 
 </div>
 
 <script>
-    document.getElementById("registrationForm")
+
+    let employees = [];
+
+    document.getElementById("employeeForm")
         .addEventListener("submit", function(event) {
 
-            event.preventDefault();
+        event.preventDefault();
 
-            let name = document.getElementById("name").value;
-            let course = document.getElementById("course").value;
+        const id = document.getElementById("empId").value;
+        const name = document.getElementById("empName").value;
+        const email = document.getElementById("empEmail").value;
+        const department = document.getElementById("department").value;
+        const salary = document.getElementById("salary").value;
 
-            document.getElementById("message").innerHTML =
-                "Registration Successful! Welcome, " +
-                name + ". Your course is " + course + ".";
+        if (employees.some(emp => emp.id === id)) {
+            document.getElementById("message").textContent =
+                "Employee ID already exists!";
+            return;
+        }
 
-            this.reset();
+        employees.push({
+            id, name, email, department, salary
         });
+
+        displayEmployees();
+
+        document.getElementById("message").textContent =
+            "Employee added successfully!";
+
+        this.reset();
+    });
+
+    function displayEmployees() {
+
+        const table = document.getElementById("employeeTable");
+
+        table.innerHTML = "";
+
+        employees.forEach((emp, index) => {
+
+            const row = document.createElement("tr");
+
+            [emp.id, emp.name, emp.email,
+             emp.department, emp.salary].forEach(value => {
+
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            const actionCell = document.createElement("td");
+            const deleteButton = document.createElement("button");
+
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "delete-btn";
+
+            deleteButton.onclick = function() {
+                employees.splice(index, 1);
+                displayEmployees();
+            };
+
+            actionCell.appendChild(deleteButton);
+            row.appendChild(actionCell);
+
+            table.appendChild(row);
+        });
+    }
+
 </script>
 
 </body>
