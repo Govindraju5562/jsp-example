@@ -134,7 +134,7 @@ footer {
 <body>
 
 <header>
-    <h1>Cloud Infrastructure Monitor</h1>
+    <h1>Amazon web services</h1>
     <p>DevOps Server Monitoring Dashboard</p>
 </header>
 
