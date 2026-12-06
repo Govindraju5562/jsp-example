@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>madhu infotech pvt ltd india</title>
+<title>GOVINDARAJU N</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -134,7 +134,7 @@ footer {
 <body>
 
 <header>
-    <h1>madhu infotech pvt ltd india</h1>
+    <h1>GOVINDARAJU N</h1>
     <p>DevOps Server Monitoring Dashboard</p>
 </header>
 
