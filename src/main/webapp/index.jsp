@@ -38,7 +38,7 @@
 <body>
 
 <div class="container">
-    <h1>Welcome to DevOps Dashboard</h1>
+    <h1>Welcome to Govindaraju DevOps Dashboard</h1>
     <p>Your application is running successfully on Tomcat!</p>
 
     <h2>Deployment Status</h2>
