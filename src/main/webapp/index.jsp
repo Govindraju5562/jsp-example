@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>DevOps Dashboard</title>
+    <title>My DevOps Dashboard</title>
     <style>
         body {
             font-family: Arial, sans-serif;
